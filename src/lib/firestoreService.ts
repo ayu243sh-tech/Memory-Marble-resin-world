@@ -5,7 +5,9 @@ import {
   getDocs, 
   query, 
   where, 
+  limit,
   updateDoc,
+  writeBatch,
   onSnapshot 
 } from 'firebase/firestore';
 import { db, auth } from './firebase';
@@ -16,6 +18,16 @@ import { INITIAL_PRODUCTS as initialProducts } from '../data/mockData';
 const ORDERS_COLLECTION = 'orders';
 const COMMISSIONS_COLLECTION = 'commissions';
 const PRODUCTS_COLLECTION = 'products';
+
+const USER_QUERY_LIMIT = 50;
+
+function sortByCreatedAtDesc<T extends { createdAt?: string; date?: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => {
+    const tA = new Date(a.createdAt || a.date || 0).getTime() || 0;
+    const tB = new Date(b.createdAt || b.date || 0).getTime() || 0;
+    return tB - tA;
+  });
+}
 
 export enum OperationType {
   CREATE = 'create',
@@ -100,12 +112,13 @@ export function subscribeToUserOrders(
 ): () => void {
   const q = query(
     collection(db, ORDERS_COLLECTION),
-    where('userId', '==', userId)
+    where('userId', '==', userId),
+    limit(USER_QUERY_LIMIT)
   );
   return onSnapshot(
     q,
     (snapshot) => {
-      const liveOrders = snapshot.docs.map((d) => d.data() as Order);
+      const liveOrders = sortByCreatedAtDesc(snapshot.docs.map((d) => d.data() as Order));
       onOrdersUpdate(liveOrders);
     },
     (error) => {
@@ -148,10 +161,11 @@ export async function fetchUserOrders(userId?: string): Promise<Order[]> {
     if (!userId) return [];
     const q = query(
       collection(db, ORDERS_COLLECTION),
-      where('userId', '==', userId)
+      where('userId', '==', userId),
+      limit(USER_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
-    return snap.docs.map(d => d.data() as Order);
+    return sortByCreatedAtDesc(snap.docs.map((d) => d.data() as Order));
   } catch (error) {
     console.warn('Error fetching orders from Firestore:', error);
     return [];
@@ -164,11 +178,16 @@ export async function fetchUserOrders(userId?: string): Promise<Order[]> {
 export async function saveCommissionToFirestore(commission: CustomCommission, userId?: string): Promise<void> {
   try {
     const commDocRef = doc(db, COMMISSIONS_COLLECTION, commission.id);
-    await setDoc(commDocRef, {
-      ...commission,
-      userId: userId || 'guest',
-      createdAt: commission.createdAt || new Date().toISOString()
-    });
+    const nowIso = new Date().toISOString();
+    const sanitizedCommission = JSON.parse(
+      JSON.stringify({
+        ...commission,
+        userId: userId || 'guest',
+        createdAt: commission.createdAt || nowIso,
+        updatedAt: nowIso,
+      })
+    );
+    await setDoc(commDocRef, sanitizedCommission);
   } catch (error) {
     console.error('Error saving commission to Firestore:', error);
   }
@@ -183,12 +202,15 @@ export function subscribeToUserCommissions(
 ): () => void {
   const q = query(
     collection(db, COMMISSIONS_COLLECTION),
-    where('userId', '==', userId)
+    where('userId', '==', userId),
+    limit(USER_QUERY_LIMIT)
   );
   return onSnapshot(
     q,
     (snapshot) => {
-      const liveCommissions = snapshot.docs.map((d) => d.data() as CustomCommission);
+      const liveCommissions = sortByCreatedAtDesc(
+        snapshot.docs.map((d) => d.data() as CustomCommission)
+      );
       onCommissionsUpdate(liveCommissions);
     },
     (error) => {
@@ -209,10 +231,11 @@ export async function fetchUserCommissions(userId?: string): Promise<CustomCommi
     if (!userId) return [];
     const q = query(
       collection(db, COMMISSIONS_COLLECTION),
-      where('userId', '==', userId)
+      where('userId', '==', userId),
+      limit(USER_QUERY_LIMIT)
     );
     const snap = await getDocs(q);
-    return snap.docs.map(d => d.data() as CustomCommission);
+    return sortByCreatedAtDesc(snap.docs.map((d) => d.data() as CustomCommission));
   } catch (error) {
     console.warn('Error fetching commissions from Firestore:', error);
     return [];
@@ -238,11 +261,11 @@ export async function updateCommissionStatusInFirestore(
 }
 
 /**
- * Initialize or sync new catalog products into Firestore
+ * Initialize or sync catalog products into Firestore
  */
 export async function seedProductsIfEmpty(): Promise<Product[]> {
   try {
-    const snap = await getDocs(collection(db, PRODUCTS_COLLECTION));
+    const snap = await getDocs(query(collection(db, PRODUCTS_COLLECTION), limit(100)));
     if (!snap.empty) {
       const existing = snap.docs.map((d) => d.data() as Product);
       const initialById = new Map(initialProducts.map((p) => [p.id, p]));
@@ -254,6 +277,9 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
       const missingInitial = initialProducts.filter((p) => !existingIds.has(p.id));
 
       if (auth.currentUser) {
+        const batch = writeBatch(db);
+        let writeCount = 0;
+
         for (const p of existing) {
           const canonical = initialById.get(p.id);
           if (
@@ -261,24 +287,32 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
             (p.title !== canonical.title ||
               JSON.stringify(p.images) !== JSON.stringify(canonical.images))
           ) {
-            await updateDoc(doc(db, PRODUCTS_COLLECTION, p.id), {
+            batch.update(doc(db, PRODUCTS_COLLECTION, p.id), {
               title: canonical.title,
               images: canonical.images,
             });
+            writeCount += 1;
           }
         }
         for (const p of missingInitial) {
-          await setDoc(doc(db, PRODUCTS_COLLECTION, p.id), p);
+          batch.set(doc(db, PRODUCTS_COLLECTION, p.id), p);
+          writeCount += 1;
+        }
+
+        if (writeCount > 0) {
+          await batch.commit();
         }
       }
 
       return [...syncedExisting, ...missingInitial];
     }
-    // Seed initial products when authenticated
+
     if (auth.currentUser) {
+      const batch = writeBatch(db);
       for (const p of initialProducts) {
-        await setDoc(doc(db, PRODUCTS_COLLECTION, p.id), p);
+        batch.set(doc(db, PRODUCTS_COLLECTION, p.id), p);
       }
+      await batch.commit();
     }
     return initialProducts;
   } catch (error) {

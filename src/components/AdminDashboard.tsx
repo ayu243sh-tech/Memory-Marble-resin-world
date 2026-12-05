@@ -70,7 +70,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#EAE3DA] bg-[#221B16] text-white">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[#EAE3DA] bg-[#221B16] text-white">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-[#FAF0E6]/10 rounded-lg text-[#DFC386]">
               <ShieldCheck size={22} />
@@ -95,7 +95,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* Tab Controls */}
-        <div className="flex border-b border-stone-200 bg-[#FAF8F5] px-4 sm:px-6 gap-4 sm:gap-6 text-xs font-semibold overflow-x-auto min-w-0 max-w-full whitespace-nowrap">
+        <div className="shrink-0 flex border-b border-stone-200 bg-[#FAF8F5] px-4 sm:px-6 gap-4 sm:gap-6 text-xs font-semibold overflow-x-auto min-w-0 max-w-full whitespace-nowrap">
           <button
             onClick={() => setActiveTab('commissions')}
             className={`py-3.5 border-b-2 transition-all cursor-pointer shrink-0 ${

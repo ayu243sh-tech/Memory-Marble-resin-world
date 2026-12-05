@@ -90,7 +90,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="w-screen max-w-md bg-[#FAF8F5] border-l border-[#DACFBF] shadow-2xl flex flex-col">
           
           {/* Drawer Header */}
-          <div className="p-4 sm:p-6 bg-white border-b border-[#EAE3DA] flex items-center justify-between">
+          <div className="shrink-0 p-4 sm:p-6 bg-white border-b border-[#EAE3DA] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <ShoppingBag size={20} className="text-[#8C5D23]" />
               <h3 className="font-serif text-lg sm:text-xl font-semibold text-stone-900">
@@ -106,7 +106,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           </div>
 
           {/* Free Shipping Progress Indicator */}
-          <div className="px-4 sm:px-6 py-2.5 sm:py-3 bg-[#FAF5EE] border-b border-[#EAE0D3] text-xs">
+          <div className="shrink-0 px-4 sm:px-6 py-2.5 sm:py-3 bg-[#FAF5EE] border-b border-[#EAE0D3] text-xs">
             {isFreeShipping && subtotal > 0 ? (
               <span className="text-emerald-800 font-medium flex items-center gap-1.5">
                 <span>
@@ -247,7 +247,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {/* Drawer Footer with Coupon & Checkout */}
           {items.length > 0 && (
-            <div className="p-4 sm:p-6 bg-white border-t border-[#EAE3DA] space-y-3 sm:space-y-4">
+            <div className="shrink-0 p-4 sm:p-6 bg-white border-t border-[#EAE3DA] space-y-3 sm:space-y-4">
               {/* Coupon Form */}
               <form onSubmit={handleApplyCoupon} className="flex gap-2">
                 <div className="relative flex-1">

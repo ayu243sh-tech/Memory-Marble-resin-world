@@ -37,7 +37,7 @@ import {
   CustomOptions,
   IssuedGiftCard,
 } from './types';
-import { INITIAL_PRODUCTS, INITIAL_COMMISSIONS, INITIAL_ORDERS } from './data/mockData';
+import { INITIAL_PRODUCTS } from './data/mockData';
 
 // Firebase & Firestore Integrations
 import {
@@ -102,19 +102,45 @@ export default function App() {
   });
 
   const [wishlistIds, setWishlistIds] = useState<Set<string>>(() => {
-    const saved = localStorage.getItem('mm_wishlist');
-    return saved ? new Set(JSON.parse(saved)) : new Set(['prod-heart-lamp', 'prod-teardrop-necklace']);
+    try {
+      const saved = localStorage.getItem('mm_wishlist');
+      if (!saved || saved === '["prod-heart-lamp","prod-teardrop-necklace"]') {
+        return new Set<string>();
+      }
+      return new Set(JSON.parse(saved));
+    } catch {
+      return new Set<string>();
+    }
   });
 
-  const [commissions, setCommissions] = useState<CustomCommission[]>(() => {
-    const saved = localStorage.getItem('mm_commissions');
-    return saved ? JSON.parse(saved) : INITIAL_COMMISSIONS;
-  });
+  const LEGACY_DEMO_COMMISSION_IDS = new Set(['comm-1048', 'comm-1049', 'comm-1050']);
+  const LEGACY_DEMO_ORDER_IDS = new Set(['ord-8831']);
 
-  const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('mm_orders');
-    return saved ? JSON.parse(saved) : INITIAL_ORDERS;
-  });
+  const loadGuestCommissions = (): CustomCommission[] => {
+    try {
+      const saved = localStorage.getItem('mm_commissions_guest');
+      if (!saved) return [];
+      const parsed: CustomCommission[] = JSON.parse(saved);
+      return parsed.filter((c) => !LEGACY_DEMO_COMMISSION_IDS.has(c.id));
+    } catch {
+      return [];
+    }
+  };
+
+  const loadGuestOrders = (): Order[] => {
+    try {
+      const saved = localStorage.getItem('mm_orders_guest');
+      if (!saved) return [];
+      const parsed: Order[] = JSON.parse(saved);
+      return parsed.filter((o) => !LEGACY_DEMO_ORDER_IDS.has(o.id));
+    } catch {
+      return [];
+    }
+  };
+
+  const [commissions, setCommissions] = useState<CustomCommission[]>(() => loadGuestCommissions());
+
+  const [orders, setOrders] = useState<Order[]>(() => loadGuestOrders());
 
   const [giftCards, setGiftCards] = useState<IssuedGiftCard[]>(() => {
     try {
@@ -141,6 +167,14 @@ export default function App() {
 
   // Firebase Initialization & Real-time Auth/Firestore Listeners
   useEffect(() => {
+    // Purge legacy demo storage keys from earlier builds
+    try {
+      localStorage.removeItem('mm_orders');
+      localStorage.removeItem('mm_commissions');
+    } catch {
+      // ignore storage errors
+    }
+
     testFirestoreConnection();
 
     seedProductsIfEmpty().then((firestoreProducts) => {
@@ -165,24 +199,25 @@ export default function App() {
       }
 
       if (currentUser) {
+        // Strictly clear guest/previous state and load only this user's real Firestore records
+        setOrders([]);
+        setCommissions([]);
+
         unsubOrders = subscribeToUserOrders(currentUser.uid, (liveOrders) => {
-          setOrders((prev) => {
-            const map = new Map(prev.map((o) => [o.id, o]));
-            liveOrders.forEach((o) => map.set(o.id, o));
-            return Array.from(map.values());
-          });
+          setOrders(liveOrders.filter((o) => !LEGACY_DEMO_ORDER_IDS.has(o.id)));
         });
 
         unsubCommissions = subscribeToUserCommissions(
           currentUser.uid,
           (liveCommissions) => {
-            setCommissions((prev) => {
-              const map = new Map(prev.map((c) => [c.id, c]));
-              liveCommissions.forEach((c) => map.set(c.id, c));
-              return Array.from(map.values());
-            });
+            setCommissions(
+              liveCommissions.filter((c) => !LEGACY_DEMO_COMMISSION_IDS.has(c.id))
+            );
           }
         );
+      } else {
+        setOrders(loadGuestOrders());
+        setCommissions(loadGuestCommissions());
       }
     });
 
@@ -233,11 +268,15 @@ export default function App() {
   }, [wishlistIds]);
 
   useEffect(() => {
-    localStorage.setItem('mm_commissions', JSON.stringify(commissions));
-  }, [commissions]);
+    if (!user) {
+      localStorage.setItem('mm_commissions_guest', JSON.stringify(commissions));
+    }
+  }, [commissions, user]);
 
   useEffect(() => {
-    localStorage.setItem('mm_orders', JSON.stringify(orders));
+    if (!user) {
+      localStorage.setItem('mm_orders_guest', JSON.stringify(orders));
+    }
     setGiftCards((prev) => {
       const existingCodes = new Set(prev.map((c) => c.code));
       const discovered = orders
@@ -245,7 +284,7 @@ export default function App() {
         .filter((card) => !existingCodes.has(card.code));
       return discovered.length > 0 ? [...discovered, ...prev] : prev;
     });
-  }, [orders]);
+  }, [orders, user]);
 
   useEffect(() => {
     localStorage.setItem('mm_gift_cards', JSON.stringify(giftCards));

@@ -306,7 +306,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                             required
                             value={lookupIdentifier}
                             onChange={(e) => setLookupIdentifier(e.target.value)}
-                            placeholder="e.g. MM-CUST-1048 or MM-ORD-8831"
+                            placeholder="e.g. MM-ORD-4821 or MM-CUST-2041"
                             className="w-full pl-9 pr-3 py-2 bg-[#FDF2F4] border border-[#E6E0D6] rounded-md text-xs text-[#1C1917] focus:outline-none focus:border-[#6E2A35]"
                           />
                         </div>
@@ -321,7 +321,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                           required
                           value={lookupEmail}
                           onChange={(e) => setLookupEmail(e.target.value)}
-                          placeholder="radhika@example.com"
+                          placeholder="you@example.com"
                           className="w-full px-3 py-2 bg-[#FDF2F4] border border-[#E6E0D6] rounded-md text-xs text-[#1C1917] focus:outline-none focus:border-[#6E2A35]"
                         />
                       </div>

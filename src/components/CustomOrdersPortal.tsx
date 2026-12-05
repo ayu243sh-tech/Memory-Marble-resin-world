@@ -331,7 +331,7 @@ export const CustomOrdersPortal: React.FC<CustomOrdersPortalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="Radhika Sharma"
+                      placeholder="Your full name"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       className="w-full bg-[#FAF8F4] border border-[#E2DDD5] px-3 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#111111]"
@@ -344,7 +344,7 @@ export const CustomOrdersPortal: React.FC<CustomOrdersPortalProps> = ({
                     <input
                       type="email"
                       required
-                      placeholder="radhika@example.com"
+                      placeholder="you@example.com"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       className="w-full bg-[#FAF8F4] border border-[#E2DDD5] px-3 py-2 text-xs text-[#111111] focus:outline-none focus:border-[#111111]"

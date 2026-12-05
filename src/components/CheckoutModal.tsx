@@ -27,35 +27,66 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 }) => {
   const [step, setStep] = useState<'shipping' | 'payment' | 'success'>('shipping');
   
+  const getAddressStorageKey = (uid?: string) => `mm_saved_address_${uid || 'guest'}`;
+
+  const loadInitialAddress = (): ShippingAddress => {
+    if (initialAddress) return initialAddress;
+    try {
+      const saved = localStorage.getItem(getAddressStorageKey(user?.uid));
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          fullName: parsed.fullName || user?.displayName || '',
+          email: parsed.email || user?.email || '',
+          phone: parsed.phone || '',
+          street: parsed.street || '',
+          apartment: parsed.apartment || '',
+          city: parsed.city || '',
+          state: parsed.state || '',
+          postalCode: parsed.postalCode || '',
+          country: parsed.country || 'India',
+        };
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return {
+      fullName: user?.displayName || '',
+      email: user?.email || '',
+      phone: '',
+      street: '',
+      apartment: '',
+      city: '',
+      state: '',
+      postalCode: '',
+      country: 'India',
+    };
+  };
+
   // Shipping Form State
-  const [address, setAddress] = useState<ShippingAddress>(initialAddress || {
-    fullName: user?.displayName || 'Radhika Sharma',
-    email: user?.email || 'radhika@example.com',
-    phone: '+91 98765 43210',
-    street: '42, Heritage Enclave, Civil Lines',
-    apartment: 'Apt 302',
-    city: 'Shahjahanpur',
-    state: 'Uttar Pradesh',
-    postalCode: '242001',
-    country: 'India'
-  });
+  const [address, setAddress] = useState<ShippingAddress>(loadInitialAddress);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [giftMessage, setGiftMessage] = useState('');
   const [premiumGiftWrapping, setPremiumGiftWrapping] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'COD'>('UPI');
-  const [upiId, setUpiId] = useState('radhika@oksbi');
-  const [cardNumber, setCardNumber] = useState('4532 •••• •••• 8912');
-  const [cardExpiry, setCardExpiry] = useState('08/28');
-  const [cardCvv, setCardCvv] = useState('789');
+  const [upiId, setUpiId] = useState('');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+
+  useEffect(() => {
+    setAddress(loadInitialAddress());
+  }, [user?.uid]);
 
   useEffect(() => {
     if (user) {
       setAddress((prev) => ({
         ...prev,
-        fullName: user.displayName || prev.fullName,
-        email: user.email || prev.email,
+        fullName: prev.fullName || user.displayName || '',
+        email: prev.email || user.email || '',
       }));
     }
   }, [user]);
@@ -64,6 +95,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     if (isOpen) {
       setStep('shipping');
       setCompletedOrder(null);
+      setFormError(null);
       setGiftMessage('');
       setPremiumGiftWrapping(false);
     }
@@ -92,7 +124,50 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     return `MM-GIFT-${seg1}-${seg2}`;
   };
 
+  const handleContinueToPayment = () => {
+    setFormError(null);
+    if (!address.fullName.trim() || !address.email.trim() || !address.phone.trim()) {
+      setFormError('Please enter your full name, email address, and phone number.');
+      return;
+    }
+    if (!address.email.includes('@')) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+    if (!allDigital) {
+      if (
+        !address.street.trim() ||
+        !address.city.trim() ||
+        !address.state.trim() ||
+        !/^\d{6}$/.test(address.postalCode.trim())
+      ) {
+        setFormError('Please complete your street address, city, state, and a valid 6-digit PIN code.');
+        return;
+      }
+    }
+    setStep('payment');
+  };
+
   const handlePlaceOrder = () => {
+    setFormError(null);
+    if (paymentMethod === 'UPI' && (!upiId.trim() || !upiId.includes('@'))) {
+      setFormError('Please enter a valid UPI ID (e.g. yourname@okicici).');
+      return;
+    }
+    if (paymentMethod === 'Card') {
+      const digits = cardNumber.replace(/\D/g, '');
+      if (digits.length < 12 || !cardExpiry.trim() || cardCvv.trim().length < 3) {
+        setFormError('Please enter valid card number, expiry date, and CVV.');
+        return;
+      }
+    }
+
+    try {
+      localStorage.setItem(getAddressStorageKey(user?.uid), JSON.stringify(address));
+    } catch {
+      // ignore storage errors
+    }
+
     setIsProcessing(true);
     setTimeout(() => {
       setIsProcessing(false);
@@ -177,7 +252,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-[#EAE3DA] bg-[#FAF8F5]">
+        <div className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-[#EAE3DA] bg-[#FAF8F5]">
           <div className="flex items-center gap-2">
             <span className="font-serif text-base sm:text-lg font-bold text-stone-900">
               {step === 'success' ? 'Order Confirmation' : 'Secure Checkout'}
@@ -207,65 +282,87 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </span>
               </div>
 
+              {formError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800">
+                  {formError}
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">Full Name</label>
+                  <label className="block text-stone-600 mb-1 font-medium">Full Name *</label>
                   <input
                     type="text"
+                    placeholder="Your full name"
                     value={address.fullName}
                     onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">Email Address</label>
+                  <label className="block text-stone-600 mb-1 font-medium">Email Address *</label>
                   <input
                     type="email"
+                    placeholder="you@example.com"
                     value={address.email}
                     onChange={(e) => setAddress({ ...address, email: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">Phone Number (WhatsApp updates)</label>
+                  <label className="block text-stone-600 mb-1 font-medium">Phone Number *</label>
                   <input
                     type="tel"
+                    placeholder="+91 98765 43210"
                     value={address.phone}
                     onChange={(e) => setAddress({ ...address, phone: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">Postal / PIN Code</label>
+                  <label className="block text-stone-600 mb-1 font-medium">
+                    Postal / PIN Code {!allDigital && '*'}
+                  </label>
                   <input
                     type="text"
+                    maxLength={6}
+                    placeholder="6-digit PIN code"
                     value={address.postalCode}
                     onChange={(e) => setAddress({ ...address, postalCode: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-stone-600 mb-1 font-medium">Street Address</label>
+                  <label className="block text-stone-600 mb-1 font-medium">
+                    Street Address {!allDigital && '*'}
+                  </label>
                   <input
                     type="text"
+                    placeholder="House / Flat No., Street, Locality"
                     value={address.street}
                     onChange={(e) => setAddress({ ...address, street: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">City</label>
+                  <label className="block text-stone-600 mb-1 font-medium">
+                    City {!allDigital && '*'}
+                  </label>
                   <input
                     type="text"
+                    placeholder="City"
                     value={address.city}
                     onChange={(e) => setAddress({ ...address, city: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
                 <div>
-                  <label className="block text-stone-600 mb-1 font-medium">State</label>
+                  <label className="block text-stone-600 mb-1 font-medium">
+                    State {!allDigital && '*'}
+                  </label>
                   <input
                     type="text"
+                    placeholder="State"
                     value={address.state}
                     onChange={(e) => setAddress({ ...address, state: e.target.value })}
                     className="w-full bg-[#FAF8F5] border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
@@ -373,7 +470,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div className="flex justify-end pt-2">
                 <button
-                  onClick={() => setStep('payment')}
+                  type="button"
+                  onClick={handleContinueToPayment}
                   className="px-6 py-3 bg-[#2D241E] hover:bg-[#43362C] text-white rounded-lg text-xs font-semibold tracking-wider flex items-center gap-2 cursor-pointer shadow-sm"
                 >
                   <span>Continue to Payment</span>
@@ -390,12 +488,21 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   2. Select Payment Gateway
                 </h4>
                 <button
-                  onClick={() => setStep('shipping')}
+                  onClick={() => {
+                    setFormError(null);
+                    setStep('shipping');
+                  }}
                   className="text-xs text-[#7D323E] underline cursor-pointer"
                 >
                   &larr; Back to Shipping
                 </button>
               </div>
+
+              {formError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-800">
+                  {formError}
+                </div>
+              )}
 
               {/* Payment Tabs */}
               <div className={`grid gap-3 text-xs ${allDigital ? 'grid-cols-2' : 'grid-cols-3'}`}>
@@ -437,7 +544,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       type="text"
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
-                      placeholder="mobile@upi or user@okhdfcbank"
+                      placeholder="yourname@okicici or mobile@upi"
                       className="w-full bg-white border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:border-[#C5A059]"
                     />
                     <p className="text-[11px] text-stone-500 mt-1">
@@ -452,6 +559,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <label className="block text-stone-700 font-medium mb-1">Card Number</label>
                       <input
                         type="text"
+                        placeholder="4532 0000 0000 0000"
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
                         className="w-full bg-white border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 font-mono"
@@ -462,6 +570,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         <label className="block text-stone-700 font-medium mb-1">Expiry (MM/YY)</label>
                         <input
                           type="text"
+                          placeholder="MM/YY"
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
                           className="w-full bg-white border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 font-mono"
@@ -471,9 +580,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         <label className="block text-stone-700 font-medium mb-1">CVV</label>
                         <input
                           type="password"
+                          placeholder="•••"
                           value={cardCvv}
                           onChange={(e) => setCardCvv(e.target.value)}
-                          maxLength={3}
+                          maxLength={4}
                           className="w-full bg-white border border-[#DACFBF] rounded-lg px-3 py-2 text-stone-800 font-mono"
                         />
                       </div>

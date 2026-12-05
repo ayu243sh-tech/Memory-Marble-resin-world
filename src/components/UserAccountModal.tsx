@@ -147,7 +147,7 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with User Info & Sign-In/Out */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-5 border-b border-[#EAE3DA] bg-[#FAF8F5]">
+        <div className="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-5 border-b border-[#EAE3DA] bg-[#FAF8F5]">
           <div className="flex items-center gap-3">
             {user?.photoURL ? (
               <img
@@ -215,7 +215,7 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
 
         {/* Guest Banner if not signed in */}
         {!user && (
-          <div className="bg-[#FAF5EE] border-b border-[#DFC386]/60 px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div className="shrink-0 bg-[#FAF5EE] border-b border-[#DFC386]/60 px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 text-stone-700">
               <Sparkles size={14} className="text-[#8C5D23] shrink-0" />
               <span>Sign in with Google to securely persist your memory orders and track preservation progress in real-time.</span>
@@ -231,13 +231,13 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
         )}
 
         {authError && (
-          <div className="bg-red-50 border-b border-red-200 px-6 py-2 text-xs text-red-700">
+          <div className="shrink-0 bg-red-50 border-b border-red-200 px-6 py-2 text-xs text-red-700">
             {authError}
           </div>
         )}
 
         {/* Navigation Tabs */}
-        <div className="flex border-b border-[#EAE3DA] bg-white px-4 sm:px-6 gap-4 sm:gap-6 text-xs font-medium overflow-x-auto min-w-0 max-w-full whitespace-nowrap">
+        <div className="shrink-0 flex border-b border-[#EAE3DA] bg-white px-4 sm:px-6 gap-4 sm:gap-6 text-xs font-medium overflow-x-auto min-w-0 max-w-full whitespace-nowrap">
           <button
             onClick={() => setActiveTab('commissions')}
             className={`py-3.5 border-b-2 transition-all cursor-pointer shrink-0 ${
@@ -722,12 +722,29 @@ export const UserAccountModal: React.FC<UserAccountModalProps> = ({
                     <MapPin size={14} className="text-[#8C5D23]" />
                     <span>Primary Keepsake Shipping Address</span>
                   </span>
-                  <span className="text-[10px] bg-stone-200 px-2 py-0.5 rounded text-stone-700">Default</span>
+                  {orders[0]?.shippingAddress && (
+                    <span className="text-[10px] bg-stone-200 px-2 py-0.5 rounded text-stone-700">
+                      From Latest Order
+                    </span>
+                  )}
                 </div>
-                <p className="text-stone-700 font-medium">{user?.displayName || 'Radhika Sharma'}</p>
-                <p className="text-stone-600">42, Heritage Enclave, Civil Lines, Apt 302</p>
-                <p className="text-stone-600">Shahjahanpur, Uttar Pradesh — 242001, India</p>
-                <p className="text-stone-500">Phone: +91 98765 43210</p>
+                {orders[0]?.shippingAddress ? (
+                  <div className="space-y-0.5">
+                    <p className="text-stone-700 font-medium">{orders[0].shippingAddress.fullName}</p>
+                    <p className="text-stone-600">
+                      {orders[0].shippingAddress.street}
+                      {orders[0].shippingAddress.apartment ? `, ${orders[0].shippingAddress.apartment}` : ''}
+                    </p>
+                    <p className="text-stone-600">
+                      {orders[0].shippingAddress.city}, {orders[0].shippingAddress.state} — {orders[0].shippingAddress.postalCode}, {orders[0].shippingAddress.country}
+                    </p>
+                    <p className="text-stone-500">Phone: {orders[0].shippingAddress.phone}</p>
+                  </div>
+                ) : (
+                  <p className="text-stone-500">
+                    No shipping address saved yet. Your delivery details will appear here automatically after you place an order.
+                  </p>
+                )}
               </div>
             </div>
           )}
