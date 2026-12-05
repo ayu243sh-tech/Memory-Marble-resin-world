@@ -50,7 +50,7 @@ export {
 export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-heart-lamp',
-    title: 'Bridal Bloom Heart Resin LED Night Lamp',
+    title: 'Rose Heart LED Resin Night Lamp',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 3499,
@@ -74,7 +74,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-photo-frame',
-    title: 'Gold-Flecked Memorial Couple Photo Resin Frame',
+    title: 'Couple Photo Flower Resin Frame',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 2899,
@@ -98,7 +98,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-tassel-keychain',
-    title: 'Personalized Alphabet & Name Resin Keychain with Tassel',
+    title: 'Custom Name & Letter Resin Keychain',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 699,
@@ -122,7 +122,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-ring-box',
-    title: 'Heirloom Hexagonal Wooden Ring Box with Preserved Floral Lid',
+    title: 'Wooden Ring Box with Flower Resin Lid',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 2499,
@@ -147,7 +147,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-teardrop-necklace',
-    title: 'Handcrafted Teardrop Botanical Pendant Necklace',
+    title: 'Real Rose Drop Pendant Necklace',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1899,
@@ -171,7 +171,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-portrait-sketch',
-    title: 'Custom Hand-Drawn Charcoal & Sepia Couple Portrait',
+    title: 'Custom Hand-Drawn Couple Pencil Sketch',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 3999,
@@ -195,7 +195,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-marble-coasters',
-    title: 'Rose Marble & 24k Gilded Hexagon Coaster Set (Pair)',
+    title: 'Pink Marble & Gold Resin Coasters (Set of 2)',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 1499,
@@ -217,7 +217,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-paperweight-heart',
-    title: 'Eternal Love Floral Paperweight Heart',
+    title: 'Clear Flower Heart Resin Paperweight',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 2199,
@@ -241,7 +241,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-botanical-earrings',
-    title: 'Pressed Forget-Me-Not Botanical Drop Earrings',
+    title: 'Blue Dried Flower Drop Earrings',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1599,
@@ -266,7 +266,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-locket-bracelet',
-    title: 'Preserved Blush Rose & Gold Leaf Charm Bracelet',
+    title: 'Pink Rose & Gold Charm Bracelet',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 2199,
@@ -291,7 +291,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-pet-portrait',
-    title: 'Custom Hand-Drawn Pet Portrait in Graphite & Sepia',
+    title: 'Custom Hand-Drawn Pet Pencil Sketch',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 3299,
@@ -316,7 +316,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-venue-sketch',
-    title: 'Heritage Wedding Venue Watercolor & Ink Keepsake',
+    title: 'Custom Home or Venue Painting Sketch',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 4499,
@@ -341,7 +341,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-floral-tray',
-    title: 'Scalloped Ivory Rose & 24k Gold Resin Keepsake Tray',
+    title: 'White Rose & Gold Resin Display Tray',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 3899,
@@ -390,7 +390,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-geode-clock',
-    title: 'Rose Quartz & 24k Gold Resin Geode Wall Clock',
+    title: 'Pink Stone & Gold Resin Wall Clock',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 4999,
@@ -415,7 +415,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-bridal-bookends',
-    title: 'Archival Varmala Floral Resin Bookend Pair',
+    title: 'Wedding Flower Clear Resin Bookends (Pair)',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 5499,
@@ -440,7 +440,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-resin-bookmark',
-    title: 'Pressed Lavender & Silk Tassel Resin Bookmark',
+    title: 'Purple Flower Clear Resin Bookmark',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 549,
@@ -465,7 +465,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-teardrop-candle-holder',
-    title: 'Botanical Lotus Resin Tea-Light Candle Duo',
+    title: 'Flower Resin Candle Holders (Set of 2)',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 1399,
@@ -490,7 +490,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-pressed-serving-board',
-    title: 'Walnut & Botanical Meadow Resin Serving Board',
+    title: 'Wood & Flower Resin Serving Tray',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 3699,
@@ -515,7 +515,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crescent-moon-lamp',
-    title: 'Celestial Crescent Moon Pressed Floral Night Lamp',
+    title: 'Half-Moon Flower LED Resin Night Lamp',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 3799,
@@ -540,7 +540,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-pet-paw-keepsake',
-    title: 'Memorial Pet Paw Print & Fur Lock Resin Sculpture',
+    title: 'Pet Paw Print Memory Resin Stand',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 2399,
@@ -565,7 +565,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-cake-stand-tiered',
-    title: 'Bridal Bouquet Two-Tier Gilded Resin Keepsake Stand',
+    title: 'Two-Layer Flower & Gold Resin Cake Stand',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 4899,
@@ -590,7 +590,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-desk-pen-holder',
-    title: 'Emerald Fern & Gold Foil Faceted Resin Pen Stand',
+    title: 'Green Leaf & Gold Resin Pen Stand',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 1699,
@@ -615,7 +615,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-monogram-door-sign',
-    title: 'Hand-Poured Floral Family Nameplate with Brass Chain',
+    title: 'Custom Flower Resin Home Nameplate',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 2799,
@@ -640,7 +640,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-chess-keepsake-set',
-    title: 'Bespoke Rose & Ivory Botanical Resin Chess Set',
+    title: 'Pink & White Flower Resin Chess Set',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 6499,
@@ -665,7 +665,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-baby-hospital-block',
-    title: 'Newborn First Keepsake Cube (Hospital Band & Flowers)',
+    title: 'Newborn Baby Memory Resin Cube',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 3299,
@@ -690,7 +690,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-incense-holder-boat',
-    title: 'Pressed Jasmine & Marigold Resin Incense Burner',
+    title: 'Flower Resin Agarbatti Stand',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 899,
@@ -713,7 +713,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-wine-bottle-stopper',
-    title: 'Faceted Botanical Crystal Resin & Beech Wine Stopper',
+    title: 'Flower Crystal Resin Bottle Stopper',
     category: 'resin',
     categoryLabel: 'Resin Keepsakes',
     price: 999,
@@ -738,7 +738,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-botanical-signet-ring',
-    title: '18k Gold Vermeil Botanical Oval Signet Ring',
+    title: 'Gold-Plated Blue Flower Oval Ring',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 2299,
@@ -763,7 +763,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-hair-comb-bridal',
-    title: 'Pressed Baby’s Breath & Pearl Bridal Resin Hair Comb',
+    title: 'White Flower & Pearl Hair Pin Comb',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1799,
@@ -788,7 +788,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-cufflinks-floral',
-    title: 'Groom’s Varmala Rose Petal Brass & Resin Cufflinks',
+    title: 'Red Rose Petal Gold Cufflinks (Pair)',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 2099,
@@ -813,7 +813,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-bar-pendant-ash',
-    title: 'Minimalist Vertical Bar Memorial Ash & Opal Pendant',
+    title: 'Simple Memory Bar Pendant Necklace',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 2499,
@@ -838,7 +838,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crescent-studs',
-    title: 'Tiny Daisy & Gold Flake Crescent Moon Stud Earrings',
+    title: 'Cute Mini Daisy Moon Stud Earrings',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1299,
@@ -861,7 +861,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-sweater-brooch',
-    title: 'Vintage Oval Botanical Pressed Wildflower Lapel Brooch',
+    title: 'Oval Pressed Flower Coat Pin Brooch',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1499,
@@ -886,7 +886,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-tie-pin-wedding',
-    title: 'Engraved Rosebud & Gold Foil Groom Tie Clip',
+    title: 'Red Rose & Gold Tie Clip Pin',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1599,
@@ -911,7 +911,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-anklet-shell-petal',
-    title: 'Delicate Pearl & Pressed Petal Vermeil Summer Anklet',
+    title: 'Pearl & Flower Gold Chain Anklet',
     category: 'jewelry',
     categoryLabel: 'Handmade Jewelry',
     price: 1699,
@@ -934,7 +934,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-calligraphy-vows',
-    title: 'Gold-Ink Hand-Lettered Wedding Vows on Deckle Cotton Paper',
+    title: 'Custom Gold-Ink Quote or Letter Art',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 2999,
@@ -959,7 +959,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-mini-oil-easel',
-    title: 'Miniature Impasto Floral Bouquet Canvas with Walnut Easel',
+    title: 'Mini Flower Canvas Painting with Wood Stand',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 2699,
@@ -984,7 +984,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-pastel-baby-portrait',
-    title: 'Soft Pastel & Colored Pencil Newborn Milestone Portrait',
+    title: 'Cute Baby Color Pencil Portrait Sketch',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 3799,
@@ -1009,7 +1009,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-star-map-ink',
-    title: 'Custom Night-Sky Foil & Ink Anniversary Constellation Print',
+    title: 'Custom Date Night Sky Star Map Poster',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 2499,
@@ -1034,7 +1034,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-bridal-lehenga-sketch',
-    title: 'Couture Bridal Attire Fashion Illustration in Watercolor',
+    title: 'Custom Wedding Outfit Watercolor Sketch',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 4299,
@@ -1059,7 +1059,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-family-tree-botanical',
-    title: 'Hand-Illustrated Botanical Family Tree Heirloom Chart',
+    title: 'Custom Hand-Drawn Family Tree Poster',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 3899,
@@ -1084,7 +1084,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-silhouette-cameo-duo',
-    title: 'Classic Cut-Paper & Ink Couple Profile Cameo Pair',
+    title: 'Couple Side-Face Black Ink Sketch (Pair)',
     category: 'sketches',
     categoryLabel: 'Fine Art & Sketches',
     price: 2599,
@@ -1109,7 +1109,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-wedding-blessing-egift',
-    title: 'Bridal & Anniversary Collector E-Gift Suite',
+    title: 'Wedding & Anniversary Digital Gift Card',
     category: 'giftcards',
     categoryLabel: 'Digital Gift Cards',
     price: 2500,
@@ -1134,7 +1134,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   // --- 30 HANDCRAFTED CROCHET STUDIO DESIGNS ---
   {
     id: 'prod-crochet-rose-bouquet',
-    title: 'Forever Blush Rose & Lavender Crochet Bouquet',
+    title: 'Pink Rose & Lavender Crochet Flower Bouquet',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2499,
@@ -1159,7 +1159,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-sunflower-pot',
-    title: 'Smiling Sunshine Crochet Sunflower in Ribbed Pot',
+    title: 'Cute Smiling Crochet Sunflower in Pot',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1199,
@@ -1184,7 +1184,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-granny-tote',
-    title: 'Heirloom Botanical Granny-Square Cotton Tote Bag',
+    title: 'Floral Square Crochet Shoulder Tote Bag',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2299,
@@ -1209,7 +1209,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-bunny-plush',
-    title: 'Oatmeal Organic Cotton Amigurumi Bunny Plush',
+    title: 'Soft Cream Crochet Bunny Soft Toy',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1799,
@@ -1234,7 +1234,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-baby-blanket',
-    title: 'Scalloped Shell-Stitch Heirloom Cotton Baby Blanket',
+    title: 'Soft Cream & Pink Border Crochet Baby Blanket',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 3899,
@@ -1259,7 +1259,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-lace-runner',
-    title: 'Intricate Ecru Mandala Lace Crochet Table Runner',
+    title: 'Cream Lace Round-Pattern Crochet Table Runner',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2999,
@@ -1284,7 +1284,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-tulip-bundle',
-    title: 'Pastel Tulip Eternal Spring 5-Stem Crochet Bouquet',
+    title: '5-Piece Pastel Tulip Crochet Bouquet',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1899,
@@ -1309,7 +1309,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-daisy-coaster-set',
-    title: 'Sunny Wildflower Crochet Coaster Set (Set of 4)',
+    title: 'Flower Shape Crochet Coasters (Set of 4)',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 899,
@@ -1332,7 +1332,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-cardigan-floral',
-    title: 'Hand-Knitted Daisy Motif Heirloom Chunky Cardigan',
+    title: 'Cream Daisy Flower Crochet Sweater Jacket',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 4899,
@@ -1357,7 +1357,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-bucket-hat',
-    title: 'Sage & Cream Checkered Sun-Woven Crochet Bucket Hat',
+    title: 'Green & Cream Checkered Crochet Bucket Hat',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1299,
@@ -1382,7 +1382,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-teddy-bear',
-    title: 'Classic Vintage Oatmeal Crochet Bear Keepsake Plush',
+    title: 'Cute Cream Crochet Teddy Bear with Bow',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1899,
@@ -1407,7 +1407,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-baby-booties',
-    title: 'Pearl-Trimmed Heirloom Cotton Newborn Booties & Bonnet Set',
+    title: 'Soft Baby Crochet Shoes & Cap Set',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1399,
@@ -1430,7 +1430,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-bookmark-vine',
-    title: 'Trailing Monstera & Rosebud Crochet Book Ribbon',
+    title: 'Green Leaf & Rose Crochet Bookmark',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 549,
@@ -1453,7 +1453,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-cushion-mandala',
-    title: 'Textured Rosette Mandala Cotton Throw Cushion Cover',
+    title: '3D Flower Design Crochet Cushion Cover',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2199,
@@ -1478,7 +1478,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-hanging-pothos',
-    title: 'Trailing Ivy & Pothos Crochet Hanging Basket Planter',
+    title: 'Hanging Green Vine Crochet Plant Pot',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1699,
@@ -1501,7 +1501,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-shoulder-hobo',
-    title: 'Minimalist Sand Raffia-Style Slouchy Crochet Hobo Bag',
+    title: 'Simple Beige Crochet Shoulder Bag',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2599,
@@ -1524,7 +1524,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-lavender-sachet',
-    title: 'Dried-Aroma Filled Crochet Lavender Wardrobe Sachets (Pair)',
+    title: 'Scented Lavender Crochet Cupboard Pouches (Pair)',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 799,
@@ -1547,7 +1547,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-bridal-shawl',
-    title: 'Gossamer Ivory Pineapple-Lace Bridal Evening Shawl',
+    title: 'Light Cream Lace Crochet Party Shawl',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 4299,
@@ -1572,7 +1572,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-strawberry-pouch',
-    title: 'Berry-Stitch Drawstring Crochet Earbud & Coin Pouch',
+    title: 'Cute Strawberry Crochet Earphone & Coin Bag',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 649,
@@ -1595,7 +1595,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-cat-amigurumi',
-    title: 'Custom Pet Look-Alike Hand-Crocheted Kitty Doll',
+    title: 'Custom Cute Crochet Cat Soft Toy',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2399,
@@ -1620,7 +1620,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-whale-rattle',
-    title: 'Organic Beechwood & Crochet Baby Whale Nursery Rattle',
+    title: 'Cute Blue Whale Crochet Baby Rattle Toy',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 999,
@@ -1643,7 +1643,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-lily-desk-lamp',
-    title: 'Bell-Flower Lily Shade Crochet Ambient Desk Lamp',
+    title: 'Lily Flower Shade Crochet Table Lamp',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2799,
@@ -1666,7 +1666,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-mug-cozy-duo',
-    title: 'Cable-Knit Textured Crochet Mug Cozy & Trivet Set',
+    title: 'Pink Crochet Cup Cover & Hot Pad Set',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 749,
@@ -1689,7 +1689,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-earrings-hibiscus',
-    title: 'Micro-Crochet Crimson Hibiscus & Gold Hoop Earrings',
+    title: 'Red Hibiscus Flower Crochet Hoop Earrings',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 949,
@@ -1714,7 +1714,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-collar-lace',
-    title: 'Victorian Scalloped Cotton Lace Detachable Peter Pan Collar',
+    title: 'White Lace Tie-On Crochet Shirt Collar',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1149,
@@ -1737,7 +1737,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-bandana-floral',
-    title: 'Meadow Daisy Tie-Back Crochet Headscarf Bandana',
+    title: 'Green Daisy Flower Crochet Hair Bandana',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 849,
@@ -1762,7 +1762,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-storage-baskets',
-    title: 'Nested Braided Cotton Crochet Vanity Baskets (Set of 2)',
+    title: 'Round Crochet Desk Storage Baskets (Set of 2)',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1799,
@@ -1785,7 +1785,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-garland-bunting',
-    title: 'Festive Sage, Blush & Gold Star Nursery Crochet Bunting',
+    title: 'Colorful Triangle Wall Flag Crochet Banner',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1249,
@@ -1810,7 +1810,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-wedding-varmala-mini',
-    title: 'Eternal Crochet Bridal Garland Miniature Keepsake Wreath',
+    title: 'Mini Rose & Jasmine Crochet Wall Ring Decor',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 2699,
@@ -1835,7 +1835,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-crochet-laptop-sleeve',
-    title: 'Padded Waffle-Stitch Organic Cotton 14" Laptop Sleeve',
+    title: 'Soft Olive Green Crochet 14" Laptop Bag',
     category: 'crochet',
     categoryLabel: 'Crochet Studio',
     price: 1999,
@@ -1870,7 +1870,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'February 2026',
     title: 'Tears of joy when we unboxed our wedding flower lamp',
     quote: 'Sending my bridal varmala flowers was daunting at first, but the Memory Marble team sent regular photo updates during drying and pouring. When our glowing heart lamp arrived, both of us were in tears. It is our favorite possession.',
-    productName: 'Bridal Bloom Heart Resin LED Night Lamp',
+    productName: 'Rose Heart LED Resin Night Lamp',
     verified: true
   },
   {
@@ -1882,7 +1882,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'January 2026',
     title: 'Warm ambient glow and crystal clarity',
     quote: 'The beechwood LED base gives such a soft warm light at night, and the 24k gold flakes suspended beside our preserved roses look effortless and museum-grade.',
-    productName: 'Bridal Bloom Heart Resin LED Night Lamp',
+    productName: 'Rose Heart LED Resin Night Lamp',
     verified: true
   },
   {
@@ -1894,7 +1894,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'January 2026',
     title: 'Unbelievable detail in the hand-drawn sketch',
     quote: 'I commissioned an anniversary portrait of my grandparents from an old 1970s photograph. The artist captured my grandmother’s kind smile with remarkable tenderness on heavy 300gsm cotton paper.',
-    productName: 'Custom Hand-Drawn Charcoal & Sepia Couple Portrait',
+    productName: 'Custom Hand-Drawn Couple Pencil Sketch',
     verified: true
   },
   {
@@ -1906,7 +1906,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'The wooden ring box is a work of art',
     quote: 'Ordered the walnut hexagonal ring box with preserved flowers and our wedding date engraved for our ceremony. The resin lid has remarkable clarity and the gold lettering is flawless.',
-    productName: 'Heirloom Hexagonal Wooden Ring Box with Preserved Floral Lid',
+    productName: 'Wooden Ring Box with Flower Resin Lid',
     verified: true
   },
   {
@@ -1918,7 +1918,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'February 2026',
     title: 'Pendant necklace carrying my mother’s rose',
     quote: 'I sent petals from my late mother’s favorite rose bush. Receiving this delicate teardrop pendant felt like carrying a piece of her warmth with me every day. The finish resists scratches beautifully.',
-    productName: 'Handcrafted Teardrop Botanical Pendant Necklace',
+    productName: 'Real Rose Drop Pendant Necklace',
     verified: true
   },
   {
@@ -1930,7 +1930,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'February 2026',
     title: 'Zero bubbles and crisp photo preservation',
     quote: 'Our engagement portrait looks suspended in glass, framed by delicate ivory daisies and gold leaf. Stands solidly on our mantelpiece without needing an extra stand.',
-    productName: 'Gold-Flecked Memorial Couple Photo Resin Frame',
+    productName: 'Couple Photo Flower Resin Frame',
     verified: true
   },
   {
@@ -1942,7 +1942,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Ordered 10 as bridesmaid keepsakes',
     quote: 'Every single monogram keychain came out neat with real dried lavender and matching blush tassels. My bridesmaids loved having a personalized keepsake they can use daily.',
-    productName: 'Personalized Alphabet & Name Resin Keychain with Tassel',
+    productName: 'Custom Name & Letter Resin Keychain',
     verified: true
   },
   {
@@ -1954,7 +1954,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'January 2026',
     title: 'Subtle rose veining and gilded rims',
     quote: 'They handle hot morning chai mugs without leaving rings and add a calm, handcrafted accent to our marble coffee table.',
-    productName: 'Rose Marble & 24k Gilded Hexagon Coaster Set (Pair)',
+    productName: 'Pink Marble & Gold Resin Coasters (Set of 2)',
     verified: true
   },
   {
@@ -1966,7 +1966,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'February 2026',
     title: 'Substantial weight and crisp edges',
     quote: 'Bought this as an anniversary desk piece using dried wildflowers. The optical depth is impressive and the polished facets catch daylight cleanly.',
-    productName: 'Eternal Love Floral Paperweight Heart',
+    productName: 'Clear Flower Heart Resin Paperweight',
     verified: true
   },
   {
@@ -1978,7 +1978,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'So light and delicate on the ear',
     quote: 'The tiny blue forget-me-nots look crisp inside the crystal resin, and the gold vermeil hooks feel completely comfortable all day.',
-    productName: 'Pressed Forget-Me-Not Botanical Drop Earrings',
+    productName: 'Blue Dried Flower Drop Earrings',
     verified: true
   },
   {
@@ -1990,7 +1990,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Gifted to my sister on her engagement',
     quote: 'Preserved petals from her engagement bouquet inside the gold charm. She wears it constantly and the resin still looks like clear glass.',
-    productName: 'Preserved Blush Rose & Gold Leaf Charm Bracelet',
+    productName: 'Pink Rose & Gold Charm Bracelet',
     verified: true
   },
   {
@@ -2002,7 +2002,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'February 2026',
     title: 'Captured our golden retriever’s exact expression',
     quote: 'Every whisker and soft curl around his ears was drawn with patience. The deckle-edge cotton paper looks museum-worthy once framed.',
-    productName: 'Custom Hand-Drawn Pet Portrait in Graphite & Sepia',
+    productName: 'Custom Hand-Drawn Pet Pencil Sketch',
     verified: true
   },
   {
@@ -2014,7 +2014,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Our wedding courtyard brought to life in ink',
     quote: 'We wanted something meaningful for our first anniversary. The soft blush florals around the arches matched our actual mandap decor.',
-    productName: 'Heritage Wedding Venue Watercolor & Ink Keepsake',
+    productName: 'Custom Home or Venue Painting Sketch',
     verified: true
   },
   {
@@ -2026,7 +2026,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'A centerpiece on my dressing table',
     quote: 'My bridal ivory roses kept their full shape with zero browning. The hand-gilded scalloped border makes it feel truly bespoke.',
-    productName: 'Scalloped Ivory Rose & 24k Gold Resin Keepsake Tray',
+    productName: 'White Rose & Gold Resin Display Tray',
     verified: true
   },
   {
@@ -2050,7 +2050,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Statement piece in our living room',
     quote: 'The rose quartz marble veining and tiny preserved baby’s breath look serene against our neutral wall, and the clock mechanism is completely silent.',
-    productName: 'Rose Quartz & 24k Gold Resin Geode Wall Clock',
+    productName: 'Pink Stone & Gold Resin Wall Clock',
     verified: true
   },
   {
@@ -2062,7 +2062,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Holds our heavy wedding album effortlessly',
     quote: 'My deep red bridal roses stayed rich and velvety with zero browning. The blocks are heavy, crystal-clear, and catch morning sun across our bookshelf.',
-    productName: 'Archival Varmala Floral Resin Bookend Pair',
+    productName: 'Wedding Flower Clear Resin Bookends (Pair)',
     verified: true
   },
   {
@@ -2074,7 +2074,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Slender enough for paperbacks and hardcovers',
     quote: 'Ordered three with pressed lavender and gold initials for my book club friends. The blush silk tassel feels luxurious and doesn’t bend the pages.',
-    productName: 'Pressed Lavender & Silk Tassel Resin Bookmark',
+    productName: 'Purple Flower Clear Resin Bookmark',
     verified: true
   },
   {
@@ -2086,7 +2086,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Softest nursery night-light glow',
     quote: 'We had petals from our baby’s naming ceremony cast inside the crescent moon. It casts a peaceful warm glow on the oak cradle every evening.',
-    productName: 'Celestial Crescent Moon Pressed Floral Night Lamp',
+    productName: 'Half-Moon Flower LED Resin Night Lamp',
     verified: true
   },
   {
@@ -2098,7 +2098,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Wears like fine heirloom gold',
     quote: 'The oval forget-me-not inlay sits completely flush with the 18k gold vermeil bezel. I wear it every single day without catching on sweaters.',
-    productName: '18k Gold Vermeil Botanical Oval Signet Ring',
+    productName: 'Gold-Plated Blue Flower Oval Ring',
     verified: true
   },
   {
@@ -2110,7 +2110,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Best anniversary surprise for my husband',
     quote: 'Used two saved petals from our varmala inside the cufflinks. Seeing him wear our wedding flowers to formal dinners feels so special.',
-    productName: 'Groom’s Varmala Rose Petal Brass & Resin Cufflinks',
+    productName: 'Red Rose Petal Gold Cufflinks (Pair)',
     verified: true
   },
   {
@@ -2122,7 +2122,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Our vows framed above the bed',
     quote: 'The shimmering gold ink on textured cotton paper paired with the burgundy wax seal looks straight out of an heirloom gallery.',
-    productName: 'Gold-Ink Hand-Lettered Wedding Vows on Deckle Cotton Paper',
+    productName: 'Custom Gold-Ink Quote or Letter Art',
     verified: true
   },
   {
@@ -2134,7 +2134,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Thick impasto roses on a sweet walnut easel',
     quote: 'Gifted this miniature canvas matching my best friend’s wedding bouquet. The palette-knife texture and solid walnut easel feel genuinely artisanal.',
-    productName: 'Miniature Impasto Floral Bouquet Canvas with Walnut Easel',
+    productName: 'Mini Flower Canvas Painting with Wood Stand',
     verified: true
   },
   {
@@ -2146,7 +2146,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Every gota patti motif captured delicately',
     quote: 'My bridal lehenga was too heavy to display, so having this watercolor and gold gouache portrait of the full back drape is everything I hoped for.',
-    productName: 'Couture Bridal Attire Fashion Illustration in Watercolor',
+    productName: 'Custom Wedding Outfit Watercolor Sketch',
     verified: true
   },
   {
@@ -2158,7 +2158,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'March 2026',
     title: 'Preserved our daughter’s hospital band forever',
     quote: 'Instead of keeping her tiny hospital wristband tucked in a drawer, it now sits crystal-clear on her bookshelf with her birth stats and dried welcome roses.',
-    productName: 'Newborn First Keepsake Cube (Hospital Band & Flowers)',
+    productName: 'Newborn Baby Memory Resin Cube',
     verified: true
   },
   {
@@ -2170,7 +2170,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'Looks even sweeter than fresh roses and never wilts',
     quote: 'Ordered the blush and burgundy crochet rose bouquet for our paper-and-cotton anniversary. The linen wrap, silk ribbon, and petal stitch detail feel genuinely boutique.',
-    productName: 'Forever Blush Rose & Lavender Crochet Bouquet',
+    productName: 'Pink Rose & Lavender Crochet Flower Bouquet',
     verified: true
   },
   {
@@ -2182,7 +2182,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'Brightens my entire work desk every morning',
     quote: 'The ribbed crochet pot is nicely weighted so it never tips over, and the little smiling sunflower stitches are impossibly neat.',
-    productName: 'Smiling Sunshine Crochet Sunflower in Ribbed Pot',
+    productName: 'Cute Smiling Crochet Sunflower in Pot',
     verified: true
   },
   {
@@ -2194,7 +2194,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'Sturdy straps and lined interior!',
     quote: 'Most crochet bags stretch out the moment you put a book inside, but the cotton lining and double-worked handles on this botanical granny-square tote hold everything effortlessly.',
-    productName: 'Heirloom Botanical Granny-Square Cotton Tote Bag',
+    productName: 'Floral Square Crochet Shoulder Tote Bag',
     verified: true
   },
   {
@@ -2206,7 +2206,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'Our daughter’s favorite bedtime companion',
     quote: 'Soft organic cotton with zero loose threads and the sweetest dusty-rose ribbed scarf. Arrived beautifully boxed for our baby shower gift.',
-    productName: 'Oatmeal Organic Cotton Amigurumi Bunny Plush',
+    productName: 'Soft Cream Crochet Bunny Soft Toy',
     verified: true
   },
   {
@@ -2218,7 +2218,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'True heirloom stitchwork',
     quote: 'The scalloped blush shell border against the ivory combed cotton is breathtaking. Breathable enough for Indian summers and soft after washing.',
-    productName: 'Scalloped Shell-Stitch Heirloom Cotton Baby Blanket',
+    productName: 'Soft Cream & Pink Border Crochet Baby Blanket',
     verified: true
   },
   {
@@ -2230,7 +2230,7 @@ export const INITIAL_REVIEWS: Review[] = [
     date: 'December 2026',
     title: 'Museum-grade filet lace precision',
     quote: 'The central mandala symmetry and fine #10 cotton thread look just like my grandmother’s heirloom lace, only crisp and freshly blocked for our dining console.',
-    productName: 'Intricate Ecru Mandala Lace Crochet Table Runner',
+    productName: 'Cream Lace Round-Pattern Crochet Table Runner',
     verified: true
   }
 ];

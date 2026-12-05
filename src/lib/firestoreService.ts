@@ -248,7 +248,7 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
       const initialById = new Map(initialProducts.map((p) => [p.id, p]));
       const syncedExisting = existing.map((p) => {
         const canonical = initialById.get(p.id);
-        return canonical ? { ...p, images: canonical.images } : p;
+        return canonical ? { ...p, title: canonical.title, images: canonical.images } : p;
       });
       const existingIds = new Set(existing.map((p) => p.id));
       const missingInitial = initialProducts.filter((p) => !existingIds.has(p.id));
@@ -256,8 +256,15 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
       if (auth.currentUser) {
         for (const p of existing) {
           const canonical = initialById.get(p.id);
-          if (canonical && JSON.stringify(p.images) !== JSON.stringify(canonical.images)) {
-            await updateDoc(doc(db, PRODUCTS_COLLECTION, p.id), { images: canonical.images });
+          if (
+            canonical &&
+            (p.title !== canonical.title ||
+              JSON.stringify(p.images) !== JSON.stringify(canonical.images))
+          ) {
+            await updateDoc(doc(db, PRODUCTS_COLLECTION, p.id), {
+              title: canonical.title,
+              images: canonical.images,
+            });
           }
         }
         for (const p of missingInitial) {

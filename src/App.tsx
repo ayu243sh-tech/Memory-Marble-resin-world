@@ -71,7 +71,7 @@ export default function App() {
       const initialById = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
       const synced = parsed.map((p) => {
         const canonical = initialById.get(p.id);
-        return canonical ? { ...p, images: canonical.images } : p;
+        return canonical ? { ...p, title: canonical.title, images: canonical.images } : p;
       });
       const existingIds = new Set(parsed.map((p) => p.id));
       const missing = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id));
