@@ -19,7 +19,6 @@ import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { UserAccountModal } from './components/UserAccountModal';
 import { AdminDashboard } from './components/AdminDashboard';
-import { WhatsAppChatWidget } from './components/WhatsAppChatWidget';
 import { PackagingGuideModal } from './components/PackagingGuideModal';
 import { DropOffLocatorModal } from './components/DropOffLocatorModal';
 import { Footer } from './components/Footer';
@@ -692,9 +691,6 @@ export default function App() {
           onOpenCart={() => setIsCartOpen(true)}
         />
       )}
-
-      {/* Discreet Studio Inquiry Widget */}
-      {!quickViewProduct && <WhatsAppChatWidget />}
 
       {/* Slide-out Cart Drawer */}
       <CartDrawer
