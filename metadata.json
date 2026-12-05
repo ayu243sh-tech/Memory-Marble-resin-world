@@ -1,0 +1,6 @@
+{
+  "name": "Memory Marble - Handcrafted Keepsakes & Memory Art",
+  "description": "Preserving your precious memories in handcrafted resin keepsakes, custom jewelry, and hand-drawn sketches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

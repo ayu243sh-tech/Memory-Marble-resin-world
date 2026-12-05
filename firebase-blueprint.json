@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with authentication and contact details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "email"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase orders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "giftMessage": { "type": "string", "maxLength": 250 },
+        "premiumGiftWrapping": { "type": "boolean" },
+        "giftWrappingFee": { "type": "number" },
+        "orderNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "orderNumber", "clientName", "clientEmail", "total", "status", "createdAt"]
+    },
+    "Commission": {
+      "title": "Commission",
+      "description": "Custom bespoke keepsake commission orders",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "materialType": { "type": "string" },
+        "specialInstructions": { "type": "string" },
+        "status": { "type": "string" },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "orderNumber", "clientName", "clientEmail", "serviceType", "materialType", "status", "amount", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Artisan keepsake product catalog item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "stock": { "type": "number" }
+      },
+      "required": ["id", "title", "category", "price", "stock"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profile and account details"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Stores customer shop orders"
+    },
+    "/commissions/{commissionId}": {
+      "schema": "Commission",
+      "description": "Stores custom bespoke commission intake and tracking"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Stores store catalog products and inventory"
+    }
+  }
+}
