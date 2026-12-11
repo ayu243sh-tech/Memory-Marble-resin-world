@@ -20,34 +20,51 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email_verified == true &&
+          request.auth.token.email in ['ayu243sh@gmail.com', 'mamta12tr@gmail.com'])
+      );
     }
 
-    // Admins role lookup
+    // Admins role lookup & staff management
     match /admins/{userId} {
-      allow read: if isSignedIn();
-      allow write: if false;
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(userId) && isAdmin();
     }
 
-    // Products catalog
+    // Products catalog (public read, admin-only write)
     match /products/{productId} {
       allow read: if true;
-      allow create, update, delete: if isAdmin() || isSignedIn();
+      allow create, update, delete: if isValidId(productId) && isAdmin();
     }
 
-    // User profiles
+    // User profiles (prevent self-escalation of role)
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
-      allow create, update: if isValidId(userId) && isOwner(userId);
-      allow delete: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        (!('role' in request.resource.data) || request.resource.data.role == 'customer' || isAdmin());
+      allow update: if isValidId(userId) && (
+        isAdmin() ||
+        (isOwner(userId) && (
+          !('role' in request.resource.data) ||
+          request.resource.data.role == 'customer' ||
+          (resource != null && request.resource.data.role == resource.data.role)
+        ))
+      );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
     }
 
     // Customer store orders
     match /orders/{orderId} {
       allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid));
       allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow create: if isValidId(orderId);
+      allow create: if isValidId(orderId) && (
+        request.resource.data.userId == 'guest' ||
+        (isSignedIn() && request.resource.data.userId == request.auth.uid)
+      );
       allow update, delete: if isValidId(orderId) && (isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid));
     }
 
@@ -55,13 +72,16 @@ service cloud.firestore {
     match /commissions/{commissionId} {
       allow get: if isValidId(commissionId) && (isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid));
       allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow create: if isValidId(commissionId);
+      allow create: if isValidId(commissionId) && (
+        request.resource.data.userId == 'guest' ||
+        (isSignedIn() && request.resource.data.userId == request.auth.uid)
+      );
       allow update, delete: if isValidId(commissionId) && (isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid));
     }
 
     // Connection testing
     match /test/{docId} {
-      allow read, write: if true;
+      allow read: if true;
     }
   }
 }

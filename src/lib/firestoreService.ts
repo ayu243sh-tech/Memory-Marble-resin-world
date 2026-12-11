@@ -1,15 +1,18 @@
-import { 
-  collection, 
-  doc, 
-  setDoc, 
-  getDocs, 
-  query, 
-  where, 
+import {
+  collection,
+  doc,
+  setDoc,
+  getDoc,
+  getDocs,
+  deleteDoc,
+  query,
+  where,
   limit,
   updateDoc,
   writeBatch,
-  onSnapshot 
+  onSnapshot,
 } from 'firebase/firestore';
+import type { User as FirebaseUser } from 'firebase/auth';
 import { db, auth } from './firebase';
 import { Order, OrderStatus, CustomCommission, Product, CommissionStatus } from '../types';
 import { INITIAL_PRODUCTS as initialProducts } from '../data/mockData';
@@ -18,8 +21,31 @@ import { INITIAL_PRODUCTS as initialProducts } from '../data/mockData';
 const ORDERS_COLLECTION = 'orders';
 const COMMISSIONS_COLLECTION = 'commissions';
 const PRODUCTS_COLLECTION = 'products';
+const ADMINS_COLLECTION = 'admins';
+const USERS_COLLECTION = 'users';
 
 const USER_QUERY_LIMIT = 50;
+const ADMIN_QUERY_LIMIT = 100;
+
+export const OWNER_ADMIN_EMAILS = [
+  'ayu243sh@gmail.com',
+  'mamta12tr@gmail.com',
+];
+
+export interface AdminStaffMember {
+  uid: string;
+  email: string;
+  name: string;
+  addedAt: string;
+  isOwner?: boolean;
+}
+
+export interface RegisteredUserSummary {
+  userId: string;
+  email: string;
+  displayName: string;
+  lastLoginAt?: string;
+}
 
 function sortByCreatedAtDesc<T extends { createdAt?: string; date?: string }>(items: T[]): T[] {
   return [...items].sort((a, b) => {
@@ -82,6 +108,24 @@ export function handleFirestoreError(
 }
 
 /**
+ * Verify if the signed-in user is an owner or authorized studio staff member
+ */
+export async function checkIsAdmin(user: FirebaseUser | null): Promise<boolean> {
+  if (!user) return false;
+  const email = (user.email || '').toLowerCase();
+  if (user.emailVerified && OWNER_ADMIN_EMAILS.includes(email)) {
+    return true;
+  }
+  try {
+    const adminSnap = await getDoc(doc(db, ADMINS_COLLECTION, user.uid));
+    return adminSnap.exists();
+  } catch (error) {
+    console.warn('Admin status check failed:', error);
+    return false;
+  }
+}
+
+/**
  * Save new order to Firestore
  */
 export async function saveOrderToFirestore(order: Order, userId?: string): Promise<void> {
@@ -130,6 +174,30 @@ export function subscribeToUserOrders(
         } catch (err) {
           console.warn('Order subscription fallback:', err);
         }
+      }
+    }
+  );
+}
+
+/**
+ * Subscribe to ALL customer store orders (Admin only)
+ */
+export function subscribeToAllOrders(
+  onOrdersUpdate: (orders: Order[]) => void,
+  onError?: (error: unknown) => void
+): () => void {
+  const q = query(collection(db, ORDERS_COLLECTION), limit(ADMIN_QUERY_LIMIT));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const allOrders = sortByCreatedAtDesc(snapshot.docs.map((d) => d.data() as Order));
+      onOrdersUpdate(allOrders);
+    },
+    (error) => {
+      if (onError) {
+        onError(error);
+      } else {
+        console.warn('Admin all-orders subscription error:', error);
       }
     }
   );
@@ -224,6 +292,32 @@ export function subscribeToUserCommissions(
 }
 
 /**
+ * Subscribe to ALL custom commissions across customers (Admin only)
+ */
+export function subscribeToAllCommissions(
+  onCommissionsUpdate: (commissions: CustomCommission[]) => void,
+  onError?: (error: unknown) => void
+): () => void {
+  const q = query(collection(db, COMMISSIONS_COLLECTION), limit(ADMIN_QUERY_LIMIT));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const allCommissions = sortByCreatedAtDesc(
+        snapshot.docs.map((d) => d.data() as CustomCommission)
+      );
+      onCommissionsUpdate(allCommissions);
+    },
+    (error) => {
+      if (onError) {
+        onError(error);
+      } else {
+        console.warn('Admin all-commissions subscription error:', error);
+      }
+    }
+  );
+}
+
+/**
  * Fetch custom commissions for user
  */
 export async function fetchUserCommissions(userId?: string): Promise<CustomCommission[]> {
@@ -246,14 +340,14 @@ export async function fetchUserCommissions(userId?: string): Promise<CustomCommi
  * Update commission status in Firestore
  */
 export async function updateCommissionStatusInFirestore(
-  commissionId: string, 
+  commissionId: string,
   newStatus: CommissionStatus
 ): Promise<void> {
   try {
     const commDocRef = doc(db, COMMISSIONS_COLLECTION, commissionId);
     await updateDoc(commDocRef, {
       status: newStatus,
-      updatedAt: new Date().toISOString()
+      updatedAt: new Date().toISOString(),
     });
   } catch (error) {
     console.error('Error updating commission status in Firestore:', error);
@@ -261,9 +355,72 @@ export async function updateCommissionStatusInFirestore(
 }
 
 /**
+ * Fetch staff members from /admins collection (Admin only)
+ */
+export async function fetchAdminStaff(): Promise<AdminStaffMember[]> {
+  try {
+    const snap = await getDocs(query(collection(db, ADMINS_COLLECTION), limit(50)));
+    return snap.docs.map((d) => {
+      const data = d.data() as Partial<AdminStaffMember>;
+      return {
+        uid: data.uid || d.id,
+        email: data.email || '',
+        name: data.name || 'Studio Staff',
+        addedAt: data.addedAt || '',
+      };
+    });
+  } catch (error) {
+    console.warn('Error fetching admin staff:', error);
+    return [];
+  }
+}
+
+/**
+ * Fetch registered users from /users collection so owner can promote an employee (Admin only)
+ */
+export async function fetchRegisteredUsers(): Promise<RegisteredUserSummary[]> {
+  try {
+    const snap = await getDocs(query(collection(db, USERS_COLLECTION), limit(100)));
+    return snap.docs.map((d) => {
+      const data = d.data() as Partial<RegisteredUserSummary>;
+      return {
+        userId: data.userId || d.id,
+        email: data.email || '',
+        displayName: data.displayName || 'Customer',
+        lastLoginAt: data.lastLoginAt,
+      };
+    });
+  } catch (error) {
+    console.warn('Error fetching registered users:', error);
+    return [];
+  }
+}
+
+/**
+ * Grant Staff Admin access to a user by UID
+ */
+export async function addAdminStaff(uid: string, email: string, name: string): Promise<void> {
+  const cleanUid = uid.trim();
+  if (!cleanUid) throw new Error('Valid Firebase UID is required.');
+  await setDoc(doc(db, ADMINS_COLLECTION, cleanUid), {
+    uid: cleanUid,
+    email: email.trim(),
+    name: name.trim() || 'Studio Staff',
+    addedAt: new Date().toISOString(),
+  });
+}
+
+/**
+ * Revoke Staff Admin access by UID
+ */
+export async function removeAdminStaff(uid: string): Promise<void> {
+  await deleteDoc(doc(db, ADMINS_COLLECTION, uid));
+}
+
+/**
  * Initialize or sync catalog products into Firestore
  */
-export async function seedProductsIfEmpty(): Promise<Product[]> {
+export async function seedProductsIfEmpty(canWriteToFirestore = false): Promise<Product[]> {
   try {
     const snap = await getDocs(query(collection(db, PRODUCTS_COLLECTION), limit(100)));
     if (!snap.empty) {
@@ -276,7 +433,7 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
       const existingIds = new Set(existing.map((p) => p.id));
       const missingInitial = initialProducts.filter((p) => !existingIds.has(p.id));
 
-      if (auth.currentUser) {
+      if (canWriteToFirestore && auth.currentUser) {
         const batch = writeBatch(db);
         let writeCount = 0;
 
@@ -307,7 +464,7 @@ export async function seedProductsIfEmpty(): Promise<Product[]> {
       return [...syncedExisting, ...missingInitial];
     }
 
-    if (auth.currentUser) {
+    if (canWriteToFirestore && auth.currentUser) {
       const batch = writeBatch(db);
       for (const p of initialProducts) {
         batch.set(doc(db, PRODUCTS_COLLECTION, p.id), p);

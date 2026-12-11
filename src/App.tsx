@@ -50,18 +50,28 @@ import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import {
   saveOrderToFirestore,
   subscribeToUserOrders,
+  subscribeToAllOrders,
   updateOrderStatusInFirestore,
   saveCommissionToFirestore,
   subscribeToUserCommissions,
+  subscribeToAllCommissions,
   seedProductsIfEmpty,
   updateCommissionStatusInFirestore,
   updateProductStockInFirestore,
   updateProductPriceInFirestore,
   addProductToFirestore,
+  checkIsAdmin,
+  fetchAdminStaff,
+  fetchRegisteredUsers,
+  addAdminStaff,
+  removeAdminStaff,
+  AdminStaffMember,
+  RegisteredUserSummary,
 } from './lib/firestoreService';
 
 export default function App() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const [products, setProducts] = useState<Product[]>(() => {
     try {
@@ -141,6 +151,10 @@ export default function App() {
   const [commissions, setCommissions] = useState<CustomCommission[]>(() => loadGuestCommissions());
 
   const [orders, setOrders] = useState<Order[]>(() => loadGuestOrders());
+  const [adminOrders, setAdminOrders] = useState<Order[]>([]);
+  const [adminCommissions, setAdminCommissions] = useState<CustomCommission[]>([]);
+  const [staffList, setStaffList] = useState<AdminStaffMember[]>([]);
+  const [registeredUsers, setRegisteredUsers] = useState<RegisteredUserSummary[]>([]);
 
   const [giftCards, setGiftCards] = useState<IssuedGiftCard[]>(() => {
     try {
@@ -177,7 +191,7 @@ export default function App() {
 
     testFirestoreConnection();
 
-    seedProductsIfEmpty().then((firestoreProducts) => {
+    seedProductsIfEmpty(false).then((firestoreProducts) => {
       if (firestoreProducts && firestoreProducts.length > 0) {
         setProducts(firestoreProducts);
       }
@@ -185,8 +199,11 @@ export default function App() {
 
     let unsubOrders: (() => void) | null = null;
     let unsubCommissions: (() => void) | null = null;
+    let unsubAdminOrders: (() => void) | null = null;
+    let unsubAdminCommissions: (() => void) | null = null;
+    let cancelled = false;
 
-    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
 
       if (unsubOrders) {
@@ -196,6 +213,14 @@ export default function App() {
       if (unsubCommissions) {
         unsubCommissions();
         unsubCommissions = null;
+      }
+      if (unsubAdminOrders) {
+        unsubAdminOrders();
+        unsubAdminOrders = null;
+      }
+      if (unsubAdminCommissions) {
+        unsubAdminCommissions();
+        unsubAdminCommissions = null;
       }
 
       if (currentUser) {
@@ -215,16 +240,55 @@ export default function App() {
             );
           }
         );
+
+        const adminAuthorized = await checkIsAdmin(currentUser);
+        if (cancelled) return;
+        setIsAdmin(adminAuthorized);
+
+        if (adminAuthorized) {
+          seedProductsIfEmpty(true).then((syncedProducts) => {
+            if (!cancelled && syncedProducts && syncedProducts.length > 0) {
+              setProducts(syncedProducts);
+            }
+          });
+          unsubAdminOrders = subscribeToAllOrders((allOrders) => {
+            setAdminOrders(allOrders.filter((o) => !LEGACY_DEMO_ORDER_IDS.has(o.id)));
+          });
+          unsubAdminCommissions = subscribeToAllCommissions((allCommissions) => {
+            setAdminCommissions(
+              allCommissions.filter((c) => !LEGACY_DEMO_COMMISSION_IDS.has(c.id))
+            );
+          });
+          fetchAdminStaff().then((list) => {
+            if (!cancelled) setStaffList(list);
+          });
+          fetchRegisteredUsers().then((users) => {
+            if (!cancelled) setRegisteredUsers(users);
+          });
+        } else {
+          setAdminOrders([]);
+          setAdminCommissions([]);
+          setStaffList([]);
+          setRegisteredUsers([]);
+        }
       } else {
+        setIsAdmin(false);
+        setAdminOrders([]);
+        setAdminCommissions([]);
+        setStaffList([]);
+        setRegisteredUsers([]);
         setOrders(loadGuestOrders());
         setCommissions(loadGuestCommissions());
       }
     });
 
     return () => {
+      cancelled = true;
       unsubscribeAuth();
       if (unsubOrders) unsubOrders();
       if (unsubCommissions) unsubCommissions();
+      if (unsubAdminOrders) unsubAdminOrders();
+      if (unsubAdminCommissions) unsubAdminCommissions();
     };
   }, []);
 
@@ -432,8 +496,8 @@ export default function App() {
   };
 
   const handleUpdateCommissionStatus = (commissionId: string, newStatus: CommissionStatus) => {
-    setCommissions((prev) =>
-      prev.map((c) => {
+    const applyUpdate = (list: CustomCommission[]) =>
+      list.map((c) => {
         if (c.id === commissionId) {
           return {
             ...c,
@@ -449,19 +513,31 @@ export default function App() {
           };
         }
         return c;
-      })
-    );
+      });
+    setCommissions(applyUpdate);
+    setAdminCommissions(applyUpdate);
     updateCommissionStatusInFirestore(commissionId, newStatus);
   };
 
   const handleUpdateOrderStatus = (orderId: string, newStatus: OrderStatus) => {
     const nowIso = new Date().toISOString();
-    setOrders((prev) =>
-      prev.map((o) =>
-        o.id === orderId ? { ...o, status: newStatus, updatedAt: nowIso } : o
-      )
-    );
+    const applyUpdate = (list: Order[]) =>
+      list.map((o) => (o.id === orderId ? { ...o, status: newStatus, updatedAt: nowIso } : o));
+    setOrders(applyUpdate);
+    setAdminOrders(applyUpdate);
     updateOrderStatusInFirestore(orderId, newStatus);
+  };
+
+  const handleAddStaff = async (uid: string, email: string, name: string) => {
+    await addAdminStaff(uid, email, name);
+    const updated = await fetchAdminStaff();
+    setStaffList(updated);
+  };
+
+  const handleRemoveStaff = async (uid: string) => {
+    await removeAdminStaff(uid);
+    const updated = await fetchAdminStaff();
+    setStaffList(updated);
   };
 
   const handleUpdateProductStock = (productId: string, stock: number) => {
@@ -776,9 +852,16 @@ export default function App() {
       <AdminDashboard
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
+        user={user}
+        isAdmin={isAdmin}
+        onSignInWithGoogle={handleSignInWithGoogle}
         products={products}
-        commissions={commissions}
-        orders={orders}
+        commissions={adminCommissions}
+        orders={adminOrders}
+        staffList={staffList}
+        registeredUsers={registeredUsers}
+        onAddStaff={handleAddStaff}
+        onRemoveStaff={handleRemoveStaff}
         onUpdateCommissionStatus={handleUpdateCommissionStatus}
         onUpdateOrderStatus={handleUpdateOrderStatus}
         onUpdateProductStock={handleUpdateProductStock}

@@ -67,12 +67,28 @@
         "stock": { "type": "number" }
       },
       "required": ["id", "title", "category", "price", "stock"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized studio staff member allowed to manage all orders, commissions, and catalog inventory",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "addedAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
     }
   },
   "firestore": {
     "/users/{userId}": {
       "schema": "User",
       "description": "Stores user profile and account details"
+    },
+    "/admins/{userId}": {
+      "schema": "Admin",
+      "description": "Stores authorized studio staff UIDs for admin console access"
     },
     "/orders/{orderId}": {
       "schema": "Order",
